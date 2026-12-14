@@ -20,27 +20,27 @@ function poster(i){
  const mark=i<6?'<img class="mark" src="../assets/'+(13+i)+'.webp" alt="'+name+'">':name
  return `<article id="room${i}"><div class="art"><img class="bg" alt="" src="../assets/${i}.${i===5?'webp':'jpg'}"></div>
  ${level?`<div class="level"><span style="--pct:${level*20}%" aria-hidden="true"></span> Nehézség: <b>${level}/5</b></div>`:''}
- <h2>${mark}</h2><div class="row"><p>${desc}</p><button class="book" data-id="${i}" aria-label="Foglalás – ${name}">Foglalás<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></article>`
+ <h2>${mark}</h2><div class="row"><p>${desc}</p><div class="room-actions">
+ <a class="detail" href="${roomRoutes[i][0]}" aria-label="Megnézem – ${name}">Megnézem</a>
+ <a class="book" href="${i===7?'https://www.onlinefoglalas.hu/dszk':roomRoutes[i][1]}" aria-label="Foglalás – ${name}">FOGLALÁS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </div></div></article>`
 }
 $('#gallery').innerHTML=[0,2,1,5,3,4,6].map(poster).join('')
 $('#more').innerHTML=poster(8)+poster(7)+poster(9)
-const modal=$('dialog')
-modal.querySelector('h2').insertAdjacentHTML('afterend','<strong></strong>')
-function menu(open){
+function setMenu(open){
  $('header').classList.toggle('open',open)
  $('#menu').setAttribute('aria-expanded',open)
 }
-document.addEventListener('click',e=>{
- const button=e.target.closest('button')
- menu(button===$('#menu')&&!$('header').classList.contains('open'))
- if(button?.dataset.id){
-  modal.querySelector('strong').textContent=rooms[button.dataset.id][0]
-  modal.showModal()
- }
- if(button===$('.close')||e.target===modal)modal.close()
+$('#menu').addEventListener('click',()=>setMenu(! $('header').classList.contains('open')))
+document.addEventListener('click',event=>{
+ if(!event.target.closest('header')||event.target.closest('header a'))setMenu(false)
 })
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('header').classList.contains('open')){
+  setMenu(false)
+  $('#menu').focus()
+ }
+})
 const faqTitle=$('.faq h2')
 const panel=document.createElement('div')
 panel.className='faq-title'
@@ -57,7 +57,7 @@ const back=foot.lastElementChild
 const bar=document.createElement('div')
 bar.className='footbar'
 bar.append(back)
-bar.insertAdjacentHTML('beforeend','<a aria-label="Vissza az oldal tetejére" href="#"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>')
+bar.insertAdjacentHTML('beforeend','<a aria-label="Vissza az oldal tetejére" href="#top"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>')
 foot.append(bar)
 const head=$('header')
 function compact(){head.classList.toggle('float',scrollY>94)}
@@ -84,7 +84,7 @@ function highlight(){
  const marker=innerHeight*.42
  const current=scrollY+innerHeight>=document.documentElement.scrollHeight-4?sections.at(-1):sections.filter(el=>el.getBoundingClientRect().top<=marker).at(-1)||sections[0]
  for(const a of links){
-  const active=a.hash==='#'+current.id
+  const active=a.hash==='#'+current.id || (scrollY<20 && a.hash==='#top')
   a.classList.toggle('current',active)
   if(active)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')

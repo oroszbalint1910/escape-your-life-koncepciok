@@ -165,3 +165,66 @@ dialog{box-shadow:0 24px 90px #001b1a45;border-radius:26px}
 @media(min-width:891px) and (max-width:980px){header .wrap{gap:12px}nav{gap:15px}nav a{font-size:14px}.uses a{padding-inline:1.15%;gap:7px}.uses a svg{width:34px;height:34px;padding:7px}.row p{font-size:15px}}
 @media(max-width:890px){.float.open nav{inset-inline:0}.open nav{max-height:calc(100dvh - 92px);overflow-y:auto}}
 @media print{.waiting{opacity:1!important;transform:none!important}}
+/* Homepage content and source destinations */
+.skip{position:fixed;left:1rem;top:1rem;transform:translateY(-180%);z-index:20;background:white;padding:12px 20px;border-radius:12px}
+.skip:focus{transform:none}
+nav{gap:clamp(12px,1.8vw,28px)}
+header nav a{white-space:nowrap}
+.room-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.room-actions .book{white-space:nowrap}
+.detail{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 5px #000}
+.detail:hover{color:var(--mint)}
+#room6 .row p{max-width:28ch}
+#more .row{flex-wrap:wrap}
+#more .row p{max-width:22em}
+#more article{scroll-margin-top:12px}
+.promo-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;background:#10251c}
+.promo-slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start}
+#gift .promo-slide>a:first-child{border-radius:0;box-shadow:none}
+#gift img{aspect-ratio:3/1;object-fit:contain;background:#101a13}
+#gift .promo-slide>.book{position:absolute;bottom:18px;left:24px;min-height:44px;padding-inline:20px;display:inline-flex;box-shadow:0 5px 20px #0008;font-size:14px}
+.promo-controls{display:flex;justify-content:center;gap:18px;align-items:center;padding-top:16px;color:#edfff3}
+.promo-controls button{border:1px solid #ffffff69;border-radius:50%;width:44px;height:44px;font-size:26px;line-height:1}
+.promo-controls button:hover{background:#ffffff24}
+#home-extras{margin:0 0 clamp(55px,7vw,100px)}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 40px;padding:0;list-style:none;border-block:1px solid var(--line)}
+.principles li{display:grid;place-items:center;min-height:100px;padding:18px;text-align:center;font-weight:700}
+.principles li+li{border-left:1px solid var(--line)}
+.how{display:grid;grid-template-columns:1fr 1.15fr;gap:7%;padding:clamp(24px,5vw,68px);border-radius:25px;background:radial-gradient(ellipse at 4% 100%,#e0f2e4,transparent 65%),#f1f7f3}
+.how h2,.places h2,.contact-section h2{font-size:clamp(33px,4.2vw,64px);letter-spacing:-.055em;line-height:1.08}
+.how img{width:55%;max-width:190px;height:130px;object-fit:contain;object-position:left;margin-top:22px}
+.how ol{display:grid;gap:0;list-style:none;counter-reset:steps;margin:0;padding:0}
+.how li{display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:13px;border-bottom:1px solid #cadfd3;padding:11px 0;counter-increment:steps;min-height:56px}
+.how li br{display:none}
+.how li::before{content:counter(steps);display:grid;place-items:center;background:#d9eedf;border-radius:50%;width:34px;height:34px;font-weight:bold}
+.places{padding-top:clamp(48px,7vw,98px)}
+.places h2{margin-bottom:25px}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.map-grid>div{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#eff8f2}
+.map-grid iframe{width:100%;height:280px;display:block;border:0}
+.map-grid a{padding:14px 18px;font-weight:700;display:flex;gap:8px;justify-content:space-between}
+.contact-section{margin:0 auto 72px;width:min(90%,1250px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px;border-top:1px solid var(--line);padding-top:52px}
+.contact-name{font-weight:bold;font-size:20px;margin-top:14px}
+.contact-section dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px}
+.contact-section dt{font-weight:bold}
+.contact-section dd{margin:0;overflow-wrap:anywhere}
+.contact-section dd a,.legal a,.social-links a{text-decoration:underline;text-underline-offset:3px}
+.contact-cta{padding:30px;background:#eaf5ee url(lock.webp) right center/min(34%,135px) auto no-repeat;border-radius:24px}
+.contact-cta h3{margin:0 0 18px;max-width:17em}
+.contact-cta .book{display:inline-flex;max-width:100%;text-align:center}
+footer .brand img{width:150px}
+footer .barion{width:min(100%,150px);margin-top:12px}
+.social-links{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
+.legal{grid-column:2/-1;display:flex;flex-wrap:wrap;column-gap:24px;row-gap:6px;align-items:center}
+.legal strong{width:100%}
+.footbar a:first-child{min-height:44px;display:flex;align-items:center}
+#gallery article .row{align-items:flex-end}
+@media(min-width:891px) and (max-width:1080px){header .wrap{gap:14px}nav{gap:12px}nav a{font-size:13px}header img{width:125px}}
+@media(min-width:891px) and (max-width:1220px){#gallery article:not(#room6) .row{display:grid;gap:10px;justify-content:start}#gallery article:not(#room6){grid-template-rows:38px 1fr 102px}}
+@media(max-width:890px){header .wrap nav{gap:5px}.legal{grid-column:1/-1}}
+@media(max-width:720px){.principles{grid-template-columns:1fr 1fr;margin-bottom:25px}.principles li{font-size:14px;min-height:76px;padding:12px}.principles li:nth-child(3){border-left:0}.principles li:nth-child(n+3){border-top:1px solid var(--line)}.how,.map-grid,.contact-section{grid-template-columns:1fr;gap:20px}.how img{display:none}.map-grid iframe{height:235px}.contact-section{margin-bottom:45px;padding-top:36px}.contact-cta{padding:22px}.contact-cta .book{padding-inline:14px;font-size:14px}.promo-track{border-radius:12px}#gift .promo-slide>.book{position:static;margin:10px 12px 12px;padding-inline:12px;font-size:12px}.room-actions{gap:9px}.room-actions .book{padding-inline:11px;gap:8px;font-size:14px}.room-actions .book svg{width:25px;height:25px}.room-actions .detail{font-size:13px}}
+@media(max-width:345px){.room-actions{gap:6px}.room-actions .book{padding-inline:8px}.room-actions .book svg{width:21px;height:21px}}
+.how li br{display:initial}
+.promo-track{scrollbar-width:none}
+#gift .promo-slide>.book{position:static;margin:14px 18px;display:inline-flex}
+.promo-slide>a:first-child:focus-visible{outline-offset:-4px}
