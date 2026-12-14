@@ -1,1 +1,0 @@
-# escape-your-life-koncepciok
