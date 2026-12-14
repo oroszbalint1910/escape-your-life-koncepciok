@@ -19,11 +19,11 @@ function poster(i){
  const [name,desc,level]=rooms[i]
  const mark=i<6?'<img class="mark" src="../assets/'+(13+i)+'.webp" alt="'+name+'">':name
  return `<article id="room${i}"><div class="art"><img class="bg" alt="" src="../assets/${i}.${i===5?'webp':'jpg'}"></div>
- ${level?`<div class="level">Nehézség: <span style="--pct:${level*20}%" aria-hidden="true"></span> ${level}/5</div>`:''}
- <h2>${mark}</h2><div class="row"><p>${desc}</p><button class="book" data-id="${i}" aria-label="Foglalás – ${name}">Foglalás</button></div></article>`
+ ${level?`<div class="level"><span style="--pct:${level*20}%" aria-hidden="true"></span> Nehézség: <b>${level}/5</b></div>`:''}
+ <h2>${mark}</h2><div class="row"><p>${desc}</p><button class="book" data-id="${i}" aria-label="Foglalás – ${name}">Foglalás<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></article>`
 }
-$('#gallery').innerHTML=[0,2,1,5,3,4,6,8].map(poster).join('')
-$('#more').innerHTML=poster(7)+poster(9)
+$('#gallery').innerHTML=[0,2,1,5,3,4,6].map(poster).join('')
+$('#more').innerHTML=poster(8)+poster(7)+poster(9)
 const modal=$('dialog')
 modal.querySelector('h2').insertAdjacentHTML('afterend','<strong></strong>')
 function menu(open){
@@ -40,3 +40,75 @@ document.addEventListener('click',e=>{
  if(button===$('.close')||e.target===modal)modal.close()
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+
+const faqTitle=$('.faq h2')
+const panel=document.createElement('div')
+panel.className='faq-title'
+faqTitle.before(panel)
+panel.append(faqTitle)
+panel.insertAdjacentHTML('beforeend','<img src="../assets/12.png" alt="">')
+const foot=$('footer')
+const contact=foot.children[1],hours=foot.children[2]
+const channels=contact.innerHTML.split('<br>')
+channels[2]='<a href="tel:+36301628120">'+channels[2]+'</a>'
+channels[3]='<a href="mailto:'+channels[3]+'">'+channels[3]+'</a>'
+contact.innerHTML=channels.join('<br>')
+const back=foot.lastElementChild
+const bar=document.createElement('div')
+bar.className='footbar'
+bar.append(back)
+bar.insertAdjacentHTML('beforeend','<a aria-label="Vissza az oldal tetejére" href="#"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>')
+foot.append(bar)
+const head=$('header')
+function compact(){head.classList.toggle('float',scrollY>94)}
+compact()
+addEventListener('scroll',compact,{passive:true})
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+const reveal=new IntersectionObserver(entries=>{
+ for(const item of entries)if(item.isIntersecting){
+   item.target.classList.remove('waiting')
+   reveal.unobserve(item.target)
+ }
+},{rootMargin:'0px 0px 3% 0px'})
+for(const el of document.querySelectorAll('article,#gift,.faq')){
+ if(el.getBoundingClientRect().top>innerHeight){
+  el.classList.add('waiting')
+  reveal.observe(el)
+ }
+}
+const sections=Array.from(document.querySelectorAll('#szobak,#room7,#gift,#faq,#kapcsolat'))
+const links=Array.from(document.querySelectorAll('nav a[href^="#"]'))
+let scheduled=false
+function highlight(){
+ scheduled=false
+ const marker=innerHeight*.42
+ const current=scrollY+innerHeight>=document.documentElement.scrollHeight-4?sections.at(-1):sections.filter(el=>el.getBoundingClientRect().top<=marker).at(-1)||sections[0]
+ for(const a of links){
+  const active=a.hash==='#'+current.id
+  a.classList.toggle('current',active)
+  if(active)a.setAttribute('aria-current','location')
+  else a.removeAttribute('aria-current')
+ }
+}
+function schedule(){
+ if(!scheduled){scheduled=true;requestAnimationFrame(highlight)}
+}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+highlight()
+for(const card of document.querySelectorAll('#gallery article')){
+ const mark=card.querySelector('.mark')
+ if(!mark)continue
+ let frame=0
+ card.addEventListener('pointermove',ev=>{
+   if(ev.pointerType!=='mouse'||!motion.matches)return
+   cancelAnimationFrame(frame)
+   frame=requestAnimationFrame(()=>{
+    const box=card.getBoundingClientRect()
+    const x=(ev.clientX-box.left)/box.width-.5,y=(ev.clientY-box.top)/box.height-.5
+    mark.style.transform='perspective(750px) translate('+x*14+'px,'+y*10+'px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg) scale(1.055)'
+   })
+ })
+ card.addEventListener('pointerleave',()=>{cancelAnimationFrame(frame);mark.style.transform=''})
+}
+
