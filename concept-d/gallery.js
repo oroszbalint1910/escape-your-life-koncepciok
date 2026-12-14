@@ -21,7 +21,7 @@ function poster(i){
  return `<article id="room${i}"><div class="art"><img class="bg" alt="" src="../assets/${i}.${i===5?'webp':'jpg'}"></div>
  ${level?`<div class="level"><span style="--pct:${level*20}%" aria-hidden="true"></span> Nehézség: <b>${level}/5</b></div>`:''}
  <h2>${mark}</h2><div class="row"><p>${desc}</p><div class="room-actions">
- <a class="detail" href="${roomRoutes[i][0]}" aria-label="Megnézem – ${name}">Megnézem</a>
+ <a class="detail" href="${i===7||i===9?roomRoutes[i][0]:`szobak/${new URL(roomRoutes[i][0]).pathname.split("/")[1]}/index.html`}" aria-label="Megnézem – ${name}">Megnézem</a>
  <a class="book" href="${i===7?'https://www.onlinefoglalas.hu/dszk':roomRoutes[i][1]}" aria-label="Foglalás – ${name}">FOGLALÁS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
  </div></div></article>`
 }
